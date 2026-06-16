@@ -2,40 +2,39 @@
 
 > **File contract** — Purpose: human-facing report of the most recent cycle. Owner: every cycle. Update rules: overwrite each cycle (history is in `reports/<timestamp>.md` + git). Recovery: shows what last happened. Format: fixed sections. Lifecycle: volatile (archived copies in reports/).
 
-## CYCLE — 2026-06-16 (TASK-0024 / OPP-008 — net-new discovery, first owned-position play)
+## CYCLE — 2026-06-16 (Stabilization: backfill the authoritative opportunity registry — TASK-0027 / ADR-022)
 
-**Cycle type:** Net-new discovery (runtime priority 3). Project 01 operator-gated (TASK-0014); no other ≥80. Per ADR-018, deliberately chose the org's **first OWNED-POSITION candidate** rather than another documentation artifact.
+## Cycle type
+**Stabilization / handoff-integrity** (cf. ADR-016) — deliberately **not** a 9th net-new discovery. Task: **TASK-0027** (created + completed this cycle).
 
-## What I did
-Selected funnel priority 3 and, per the ADR-018 doctrine, picked a candidate engineered to **pass the strip-out-the-AI screen**: a **specialty-insurance MGA/program for emerging hard-to-place lithium-ion / battery-energy-storage (BESS) commercial fire risk.** Thesis: an MGA owns *distribution* + sits in the *underwriting transaction* (commission/profit-share) + accumulates *proprietary loss data*, with **AI as the underwriting tool, not the product** — strip out the AI and an MGA is still a real business. Ran disprove-first research (WebSearch across placement-side, MGA-side, adjacent sub-niches, and the AI-underwriting/data-moat side).
+## What prompted it
+During bootstrap I ran the mandatory dedup checkpoint (`scripts/registry.sh search`) and it returned "(none)" for every term. Inspection showed `research/opportunity_registry.json` had `"opportunities": []` — initialized 2026-06-01 and **never populated** — while 9 opportunities existed only in the hand-maintained `research/OPPORTUNITIES.md` + `research/INDEX.md`. The current `INDEX.md` was hand-maintained, NOT in the format `registry.sh reindex` produces.
 
-## Verdict: 58/100 → ARCHIVE (fifth Archived row; 8th consecutive cap)
-**The candidate PASSED the ADR-018 strip-out-the-AI lead screen** (first candidate to do so — a genuine owned position, not the documentation archetype) — then **capped at the second-stage both-sides vacuum check**, plus two further gates:
-- **Placement wedge already owned:** **NARDAC (Amwins Underwriting MGA)** secured BESS binding authority **Mar-2024 — $50M capacity from 8 A-rated Lloyd's syndicates**; **Amwins** runs a dedicated BESS product line; **Travelers** writes the class; **BikeInsure** owns the adjacent micromobility-fleet sub-niche.
-- **The vacuum is a transient hard-market cycle, not structural:** energy insurance "enters 2026 with **renewed competition**… underwriters now see enough data to price with confidence" (pv-magazine-USA Nov-2025; Resource Recycling Feb-2026) → capacity flooding back.
-- **The moat fails twice:** AI underwriting is a **commoditized purchasable platform** (hyperexponential/Earnix/Federato; McKinsey/Earnix: table stakes, 14%→70% adoption by 2028); the loss-data moat is a **cold-start** that accrues only after years of bound risk (NARDAC 2yr; Federato 20yr datasets), so a new entrant has none. Plus an MGA needs delegated binding authority + licensing + carrier capacity = **heavy regulated capital**, not buildable by a small org.
+## Why this was the highest-value cycle (vs. another discovery)
+The registry is declared **authoritative/binding** by `rules/research-dedup.md`, `prompts/bootstrap.md`, and `prompts/runtime.md` (Step-0 DEDUP CHECKPOINT + Step-4 handoff). Empty, it caused two concrete harms:
+1. **Dedup checkpoint non-functional** — `registry.sh search` returned nothing, so a future worker could rediscover a killed idea (exactly what the binding rule exists to prevent).
+2. **Latent memory-loss landmine** — the *mandated* handoff step (`registry.sh add` + `reindex`) would have **overwritten** the hand-maintained `INDEX.md` with an empty index the first time any worker ran it. A plain 9th-discovery cycle would have tripped this.
+Expected value: 8/8 net-new discovery picks have capped (the one ≥80 came from re-framing, not net-new), so fixing the memory substrate beats adding a 9th cap — and it's a prerequisite for doing future discovery's Step 0 and Step 4 correctly.
 
-Score: Pain 18 · Spend 16 · Freq 12 · CompWk 4 · Defens 3 · AI 5 = **58**.
+## Actions taken
+1. Backfilled all 9 evaluated opportunities into the registry via the only supported write path (`scripts/registry.sh add`), minting canonical **OPP-2026-001..009 in discovery order**.
+2. Linked each record to its existing rich `research/TASK-*.md` detail file via `registry.sh update --add-file`; set OPP-2026-002 `related → OPP-2026-001`.
+3. Let `registry.sh reindex` regenerate `research/INDEX.md` from the registry (now **5 ARCHIVED / 3 MONITORING / 1 VALIDATING**).
+4. Added a legacy→canonical id crosswalk + "registry is now the system of record" note to `research/OPPORTUNITIES.md` (kept as the rich narrative).
+5. Fixed the stale ADR-008 rubric header in the `registry.sh` stub template (same class as TASK-0012).
+6. Logged **ADR-022**; added a RESEARCH.md row; updated state/STATUS/NEXT_ACTION/COMPRESSED_CONTEXT/TODO; created+completed TASK-0027.
 
-## Meta-learning (ADR-019 — refines ADR-018, does NOT supersede it)
-The **first owned-position play passed the ADR-018 strip-out-the-AI screen and still capped** → **passing that screen is NECESSARY but NOT SUFFICIENT.** The screen *works* (it correctly separated this from the 7 documentation-archetype caps) — but it exposed the *next* gate. Three new failure modes, distinct from the documentation archetype, generalize into a **third-stage owned-position filter** (applied after strip-out-the-AI, after the vacuum check):
-1. **Durable vacuum** — is the gap *structural*, or a transient cycle (hard-market, temporary capacity withdrawal, a one-off regulatory deadline) that incumbents refill in 12–24 months? Specialty-insurance "vacuums" are cycles, not Blue Oceans.
-2. **Zero-state moat** — can YOU originate the moat from nothing (network effect / workflow lock-in that compounds from the FIRST customers), or does it only accrue to whoever is already the incumbent (**cold-start data trap**)?
-3. **Buildable without heavy regulated capital** — can a small team stand it up, or does it require a charter / licensing / underwriting capacity / balance sheet?
+## Verification (not assumed)
+- `scripts/registry.sh search "insurance"` → returns OPP-2026-009 (was "(none)"). `search "compliance"` → OPP-2026-001/002/005/006. **Dedup checkpoint functional.**
+- `scripts/registry.sh list` → 9 rows. `jq -e '.opportunities|length'` → **9**. Registry JSON valid.
+- `research/INDEX.md` regenerated, all 9 present, correctly bucketed; OPP-2026-002 links related + 2 research files.
+- `scripts/verify_cycle.sh` → **PASS**.
 
-→ **Screening order going forward: ADR-018 strip-out-the-AI → ADR-015 both-sides vacuum check → ADR-019 owned-position filter.** Next-candidate profile: an owned-position play whose moat is **originable from zero** (compounds with the first customers — e.g., a two-sided workflow/network) in a **structurally unserved** niche, **buildable without a regulated charter or carrier capacity.**
-
-## Artifacts written / updated
-- `research/TASK-0024-bess-specialty-insurance-mga.md` (new finding, full disprove + scoring + ADR-019 meta)
-- `queue/completed/TASK-0024.json` (status DONE)
-- `research/OPPORTUNITIES.md` (OPP-008 table row + Archived entry)
-- `RESEARCH.md` (findings-index row + ADR-019 open-question)
-- `DECISIONS.md` (ADR-019)
-- `TODO.md` (TASK-0024 DONE row; TASK-0017 refined in-place with the ADR-019 third-stage filter)
-- state/current_state.json, STATUS.md, NEXT_ACTION.md, COMPRESSED_CONTEXT.md refreshed
-
-## Infra note
-No ownership landmine this cycle. TASK-0021 root cause (run-as-user / chown-on-start) still persists; operator should fix it. TASK-0020 (handoff self-audit of ALL volatile pointer files) honored this cycle — all pointer files + ledger + state refreshed together before commit.
+## Outcome
+Registry is the populated system of record; INDEX.md is generated; dedup checkpoint and registry handoff now work as designed. **No new opportunity scored** (intentional). Project 01 unchanged: VALIDATION HOLD, operator-gated (TASK-0014).
 
 ## Next action
-Continue net-new discovery, applying the **doctrine stack in sequence** (ADR-018 → ADR-015 → ADR-019; see NEXT_ACTION.md). Next candidate must be an owned-position play with a zero-state-originable moat in a structurally unserved niche, buildable without a regulated charter. Do NOT re-run any scored sector; do NOT pick another documentation artifact or a regulated-capital business; do NOT re-desk-validate project 01.
+Resume net-new discovery under ADR-018 → ADR-015 → ADR-019; run `registry.sh search` (now functional) before researching; `verify_cycle.sh` before closing. See NEXT_ACTION.md.
+
+## Continuous-improvement note (1 bottleneck)
+The binding registry workflow went unused for 9 opportunities because nothing **enforced** it. Candidate LOW task: extend `scripts/verify_cycle.sh` to warn when an opportunity referenced in `OPPORTUNITIES.md`/`research/TASK-*` is absent from `opportunity_registry.json` (drift detector), so memory-substrate divergence can't silently recur.
