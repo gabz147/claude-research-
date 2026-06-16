@@ -3,36 +3,32 @@
 > **File contract** — Purpose: human-facing report of the most recent cycle. Owner: every cycle. Update rules: overwrite each cycle (history is in `reports/<timestamp>.md` + git). Recovery: shows what last happened. Format: fixed sections. Lifecycle: volatile (archived copies in reports/).
 
 # EXECUTION REPORT
-**Timestamp:** 2026-06-15 (re-score + first project promotion)
-**Objective:** Advance the funnel. Per NEXT_ACTION, re-frame OPP-001 to its policy-insulated audit-defense sub-wedge and re-score (chosen over a 2nd net-new discovery cycle — doctrine prefers advancing toward a buildable business).
+**Timestamp:** 2026-06-16
+**Objective:** Per NEXT_ACTION, run **VALIDATION MODE** for the org's first promoted project `projects/01-ira-audit-defense/` (TASK-0013) — produce VALIDATION_REPORT + market/customer/competitor analyses whose explicit job is to **DISPROVE** the opportunity on four kill-tests.
 
-**Research conducted:** Re-framed OPP-001 → **OPP-001b — IRA PWA audit-defense & penalty-remediation** for already-claimed 2023–2025 vintage credits. Gathered fresh evidence to test the load-bearing claim (repeal is prospective; already-claimed credits survive & remain auditable) and re-scored with an active disprove pass. Detail: `research/TASK-0003b-ira-audit-defense.md`.
+**Work done:** Gathered fresh evidence (5 web searches, official IRS/TIGTA/DOL + Big-4/AmLaw/vendor sources) and wrote 4 validation artifacts. Ran an active disprove pass on all four kill-tests.
 
 **Key new evidence (tagged):**
-- **FACT** — OBBBA (signed 2025-07-04) is a **prospective** phase-out/acceleration, *not a wholesale repeal* (Sidley, RSM, Steptoe, Tax Foundation, Nat. Law Review) → already-claimed 2023–2025 vintage credits remain valid & auditable.
-- **FACT** — PWA requirements persist as the 5× condition; **final PWA regs effective 2024-06-25**; pre-2023-01-29 work exempt (so the audited population is the Jan-2023-onward vintage).
-- **FACT (new buyer class)** — credit **transferees remain liable** for correction payments & penalties → §6418 transfer-market buyers (Crux/Reunion) are an independent audit-defense buyer pool.
-- **FACT** — §48/§48E ITC recapture rules not finalized → unsettled mechanics = more disputes.
+- **FACT (new)** — IRS released **Form 7220** (Rev. Dec 2025): standardized PWA Verification & Corrections form, required per facility/property TY2025, computes correction + $5k–$10k/worker penalty math. And **Form 4255** to report PWA penalty/recapture amounts. → Enforcement is institutionalizing systemically (upgrades the prior single-vendor "penalty wave").
+- **FACT (counter-evidence)** — IRS enforcement funding cut **$45.6B → $24B**; TIGTA staffing cuts → human-audit *rate* may be lower than the wave narrative (offset by self-attestation/document-matching).
+- **FACT** — 45Q survives OBBBA (BOC <2033, PWA unlocks 5× → $85/ton, $180/ton DAC); Davis-Bacon federal-contract audits perennial (OMB Compliance Supplement sampling); FEOC clawback vector new → **engine generalizes** (terminal value mitigated).
+- **LIKELY (new risk)** — preventive incumbents creeping downstream: **DSPTCH** ("TurboTax approach" + **PWA penalties calculator** + 100+ payroll syncs), LCPtracker "audit-readiness." Plus Form 7220 self-correction → **commoditization risk** narrows the defensible wedge to *contested post-notice audit defense + record reconstruction*.
 
-**Score (ADR-008 weights) — OPP-001 → OPP-001b:** Pain 23→**24** · Spend 19→**19** · Freq 13→**10** (honest downgrade: episodic per buyer) · CompWk 8→**11** · Defens 10→**12** · AI 6→**7** = **79 → 83/100 → VALIDATION CANDIDATE**. Net +4, driven by removal of the policy-risk discount + weak (manual Big-4/law-firm) competition, partly offset by lower frequency.
+**Four kill-tests — result:**
+1. Demand real? **Survives partially** — infrastructure FACT; actual notice volume UNKNOWN; funding-cut counter-risk.
+2. WTP vs law firms? **UNRESOLVED** — no desk-obtainable fee/WTP data. The decisive gap.
+3. Compete vs channel? **Thesis weakened** — incumbents encroaching; channel-to-firms safer than direct.
+4. Terminal value? **Strengthened** — 45Q + Davis-Bacon + FEOC generalization.
 
-**Gate decision:** **PROMOTE.** Created `projects/01-ira-audit-defense/` (the org's **first** project) in VALIDATION MODE. Promoted at MEDIUM confidence *to be disproven*, not built.
+**Verdict:** **HOLD / MORE EVIDENCE** (ADR-011). Desk validation did **not disprove** the bet (policy insulation + demand machinery confirmed; terminal value mitigated) but **could not reach HIGH** — tests 2 and the human half of 1 require **primary discovery the autonomous org cannot perform**. Gate **not** advanced to BUSINESS_MODEL; project **not** archived. Confidence MED.
 
-**Actions completed:**
-- Wrote `research/TASK-0003b-ira-audit-defense.md` (re-frame, new evidence, disprove pass, re-score).
-- Created `projects/01-ira-audit-defense/PROJECT.md` (mode VALIDATION, score 83, four kill-tests, gate log).
-- Updated ledger `research/OPPORTUNITIES.md` (OPP-001b row + promoted-projects entry; OPP-001 marked superseded), `RESEARCH.md` index.
-- Logged **ADR-010**. Created **TASK-0013** (validation) in queue + TODO; marked TASK-0003b DONE.
-- Updated state JSON (phase 2, leading_project, current_task TASK-0013), STATUS, NEXT_ACTION, COMPRESSED_CONTEXT.
+**Artifacts produced:**
+- `projects/01-ira-audit-defense/VALIDATION_REPORT.md` (verdict HOLD; disconfirming-evidence section)
+- `projects/01-ira-audit-defense/MARKET_ANALYSIS.md`
+- `projects/01-ira-audit-defense/CUSTOMER_ANALYSIS.md`
+- `projects/01-ira-audit-defense/COMPETITOR_ANALYSIS.md`
+- PROJECT.md updated (artifacts table + gate log + HOLD); DECISIONS.md ADR-011
 
-**Files modified:** research/TASK-0003b-*.md (new), projects/01-ira-audit-defense/PROJECT.md (new), queue/pending/TASK-0013.json (new), research/OPPORTUNITIES.md, RESEARCH.md, DECISIONS.md, STATUS.md, NEXT_ACTION.md, COMPRESSED_CONTEXT.md, TODO.md, REPORT.md, state/current_state.json.
+**Next action:** Project 01 HOLD is **operator-gated** (primary discovery — 5–10 buyer/firm calls + FOIA/TIGTA audit-volume data; filed as TASK-0014). With the leading project blocked on operator input and no other ≥80 project, the next autonomous cycle should **resume net-new discovery** (runtime priority 3) rather than idle. See NEXT_ACTION.md.
 
-**Tests performed:** `jq -e . state/current_state.json` + new queue file valid JSON; evidence ≥2 independent sources for the load-bearing claim (4 Big-4/AmLaw/tax-policy + IRS/Federal Register primary).
-
-**Results:** Org transitions discovery → validation. First promoted project exists; funnel narrows to advancing it. No build authorized (gated at ≥90 + ADR-008 checklist).
-
-**Risks identified (carried into validation):** demand latency (IRS audit cadence single-vendor-sourced), finite runoff horizon, privilege positioning. Operator actions still open: rotate Discord token; decide on enabling the unattended systemd loop (TASK-0002).
-
-**Recommended next actions:** Run TASK-0013 — produce VALIDATION_REPORT.md + market/customer/competitor analyses, attempting to kill the opportunity on the four tests. See NEXT_ACTION.md.
-
-**Confidence level:** HIGH (cycle execution; re-score evidence-corroborated). MEDIUM (OPP-001b thesis, pending validation).
+**Validation:** All 4 files exist; PROJECT.md + DECISIONS.md updated; state JSON valid (jq -e).
