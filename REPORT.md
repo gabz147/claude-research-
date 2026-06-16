@@ -2,33 +2,33 @@
 
 > **File contract** — Purpose: human-facing report of the most recent cycle. Owner: every cycle. Update rules: overwrite each cycle (history is in `reports/<timestamp>.md` + git). Recovery: shows what last happened. Format: fixed sections. Lifecycle: volatile (archived copies in reports/).
 
-## Cycle 2026-06-16 — net-new discovery: OPP-002 (PFAS liability), + TASK-0012 rubric fix
+## Cycle 2026-06-16 — net-new discovery (vacuum-screened): OPP-003 (SEC cyber-materiality)
 
 ### Cycle objective
-Project 01 is operator-gated (TASK-0014) and no other ≥80 project exists → per the runtime funnel (priority 3), run **net-new opportunity discovery** rather than idle. Tested a hunch: the OPP-001b "audit-defense / record-reconstruction" pattern should recur in PFAS liability (a fresh penalty/liability regime).
+Project 01 is operator-gated (TASK-0014) and no other ≥80 project exists → per the runtime funnel (priority 3), run **net-new opportunity discovery** rather than idle. This cycle applied the ADR-012 learning by **screening 4 candidate sectors for a productization vacuum BEFORE committing to deep research**.
 
 ### What I did
-1. **TASK-0012 (closed first):** reconciled the stale OLD scoring rubric (Pain20/AI15) still shown in `templates/OPPORTUNITY.md` + `skills/opportunity-research/SKILL.md` to the ADR-008 weights (Pain25 Spend20 Freq15 CompWk15 Defens15 AI10). Done first so this cycle scored with the correct rubric.
-2. **TASK-0015 (discovery):** framed → evidence (official EPA + AmLaw firms + vendor sites, ≥2 sources/claim) → **disprove pass** → economics → filled OPPORTUNITY template → scored → applied gate.
+1. **Vacuum screen (4 sectors):** EU CBAM — rejected (10+ mature emissions-data vendors: VERSO/Persefoni/Sweep/Normative/CarbonSmart/Coolset/Greenly/OneClickLCA/Zevero). EU AI Act high-risk conformity — rejected (crowded AI-governance GRC: Credo AI/Holistic AI/OneTrust/IBM watsonx.governance). SEC off-channel-comms — not pursued (Smarsh/Global Relay/Theta Lake entrenched). **SEC cyber-incident materiality/disclosure-defense — advanced** (problem-shape = liability-laden decision/defense workflow, resists horizontal SaaS; only law-firm advisories surfaced on first search, the vacuum signature).
+2. **TASK-0016 (discovery):** framed → evidence (SEC official + AmLaw firms + vendor sites, ≥2 sources/claim) → **disprove pass** → economics → filled OPPORTUNITY template → scored → applied gate.
+3. Filed **TASK-0017** (LOW) capturing the meta-learning from 3 consecutive 70s.
 
-### Finding — OPP-002: PFAS liability record-reconstruction & PRP/litigation-defense
-- **Problem (real, existential):** CERCLA PFOA/PFOS hazardous-substance designation (final 5/2024) **retained & defended by EPA Sept 2025**; exposes manufacturers, industrial users, utilities, airports (AFFF) and "passive receivers" to Superfund + toxic-tort liability requiring decades of record reconstruction. TSCA §8(a)(7) adds retrospective (back to 2011) reporting. [FACT]
-- **Economics:** AFFF MDL settlements >$14B; 3M $12.5B; DuPont/Chemours/Corteva $875M + NJ $2B. Per-matter value of a reconstruction/allocation tool $100k–$1M+. [FACT/LIKELY]
-- **Disprove pass (decisive):** (1) **No productization vacuum** — records-review/forensics/source-allocation is already an advertised service line at ≥8 entrenched, well-capitalized incumbents (Exponent, ERM, WSP, Battelle, Integral, Haley & Aldrich, Hillmann, UL). (2) **Forcing-function slipped** — TSCA §8(a)(7) reporting delayed to **Jan 2027 / 60 days post-final-rule** and scope narrowed (EPA Nov 2025 proposal). (3) AI leverage is incremental vs incumbents' existing forensic/statistical methods.
-- **Score: 71/100 → MONITOR** (Pain 23 · Spend 18 · Freq 10 · CompWk 7 · Defens 7 · AI 6). Not promoted.
-- **Watch trigger:** a productization gap for mid-market "second-wave" PRPs (industrial PFAS *users*) underserved by big consultancies, OR a hardened §8(a)(7) final rule restoring near-term reporting urgency.
+### Finding — OPP-003: SEC cyber-incident materiality-determination & disclosure-defense
+- **Problem (real, liability-laden):** SEC rules require a materiality call "without unreasonable delay" + an **Item 1.05 Form 8-K within 4 business days of the determination**; the hard artifact is a defensible contemporaneous materiality record + consistency with prior risk factors/8-Ks. [FACT — sec.gov 2023-139]
+- **Pain/enforcement:** Oct-2024 SEC charges vs **Unisys ($4M) / Avaya ($1M) / Check Point ($995k) / Mimecast ($990k)** for misleading cyber disclosures + (Unisys) a disclosure-controls violation — grounded in anti-fraud + Reg S-K Item 106, not solely Item 1.05. [FACT — sec.gov 2024-174; Davis Polk; CyberScoop]
+- **Disprove pass (decisive caps):** (1) **Policy/rescission risk** — Item 1.05 in effect June 2026 but ABA/BPI (May-2025) + NAM petition to rescind under the Republican-majority SEC (Chair Atkins). *Mitigant:* anti-fraud/controls basis survives a 1.05 rollback (OPP-001b-style). (2) **No clean vacuum** — Kovrr (CRQ) + FAIR-MAM already occupy "materiality"; only the legal-defense-record/consistency sub-wedge (GC buyer) is open. (3) **Episodic frequency** — 24 Item-1.05 filings in yr-1.
+- **Score: 72/100 → MONITOR** (Pain 20 · Spend 17 · Freq 9 · CompWk 9 · Defens 10 · AI 7). Not promoted.
+- **Watch trigger:** Item 1.05 survives the rescission push intact + a securities-class-action wave makes the contemporaneous-defense-record wedge acute; OR primary discovery confirms the disclosure-controls/consistency sub-wedge has no productized owner (CRQ vendors can't credibly extend into legal work-product).
 
-### Key learning (folded into NEXT_ACTION + COMPRESSED_CONTEXT)
-**Severe pain is necessary but not sufficient — screen for a productization vacuum first.** OPP-001b scored 83 because no incumbent had productized audit-defense; OPP-002 scored 71 because deep-domain forensic incumbents already own the capability. Future net-new discovery should filter sectors on competitive gap before deep research.
+### Meta-learning (filed as TASK-0017)
+3 consecutive 70s (OPP-001 79 / OPP-002 71 / OPP-003 72) vs the one promoted 83 (OPP-001b): once a compliance forcing-function is **public**, horizontal SaaS/consultancies close the vacuum within ~1–2 years. ≥80 needs either **(a)** a regime whose forcing-function *just* landed (vacuum still open) or **(b)** a sharp *defensive sub-wedge* incumbents structurally can't serve (the OPP-001b pattern). Future discovery should bias toward those two shapes.
 
 ### State of the funnel
-- Project 01 (IRA audit-defense, 83): still **VALIDATION HOLD, operator-gated** (TASK-0014). Untouched this cycle (correctly — do not re-desk-validate).
-- Ledger: OPP-001b (83, project), OPP-001 (79, superseded), **OPP-002 (71, MONITOR)**. No second ≥80 project.
+No second ≥80 project. Project 01 remains VALIDATION HOLD (operator-gated, TASK-0014). Next autonomous cycle: continue net-new discovery in a fresh sector, biased per TASK-0017.
 
-### Validation (this cycle)
-- `jq -e . state/current_state.json` → valid JSON. ✓
-- TASK-0012 + TASK-0015 moved to `queue/completed/` via task.sh. ✓
-- Rubric edits verified in skill + template; ledger/RESEARCH/state/STATUS/NEXT_ACTION/COMPRESSED_CONTEXT/TODO updated. ✓
+### Validation
+- `jq -e .` on `state/current_state.json` → valid.
+- TASK-0016 → `queue/completed/`; TASK-0017 created in `queue/pending/`.
+- Ledger, RESEARCH index, DECISIONS (ADR-013), STATUS, NEXT_ACTION, COMPRESSED_CONTEXT all updated.
 
-### Next action
-Continue net-new discovery in a fresh sector (not PFAS/IRA), prioritizing productization-vacuum regimes. See NEXT_ACTION.md.
+### Confidence
+HIGH on cycle execution (OPP-003 corroborated across SEC official + AmLaw + vendor sources). MED on the OPP-003 thesis (capped, not promoted).
