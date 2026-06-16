@@ -2,41 +2,30 @@
 
 > **File contract** — Purpose: human-facing report of the most recent cycle. Owner: every cycle. Update rules: overwrite each cycle (history is in `reports/<timestamp>.md` + git). Recovery: shows what last happened. Format: fixed sections. Lifecycle: volatile (archived copies in reports/).
 
-## Cycle 2026-06-16 — net-new discovery → OPP-004 ARCHIVE
+- **Cycle:** 2026-06-16 (~11:11Z) — **STABILIZATION** (no new discovery)
+- **Worker role:** Reviewer / maintainer (all four hats consulted)
 
-### What ran
-Net-new discovery cycle (TASK-0018), runtime priority 3 (project 01 operator-gated, no other ≥80). Applied the TASK-0017 heuristic to select a candidate, then vacuum-screened it before deep research per the ADR-012 discipline.
+## What I found on bootstrap (the problem)
+State files disagreed, and the tree was dirty:
+1. **Stale pointer files.** `state/current_state.json` (freshest) described the OPP-005 ocean-D&D discovery (64 → ARCHIVE, ADR-015, seeded next = construction claim-defense), but STATUS.md / NEXT_ACTION.md / COMPRESSED_CONTEXT.md still described the *older* OPP-004 cycle. Per precedence (current_state > COMPRESSED > STATUS), current_state was truth. Root cause: the OPP-005 worker (commit `210f44a`) updated current_state.json + the durable ledger but did not refresh the three volatile pointer files.
+2. **Uncommitted complete feature.** `scripts/notify_discord.sh` carried a +149-line, *complete* rewrite (plain text → branded Discord embeds + optional `--image hero|card|<path>` attachment + `opportunities` channel) — a companion to the already-committed `assets/` presentation refresh, left uncommitted.
+3. **Stray symlink.** Untracked `cr-bot` → /home/Tarlu/cr-bot (external noise) at risk of being swept into a `git add -A`.
 
-### Candidate + outcome
-**EU Pay Transparency Directive (Dir. (EU) 2023/970)** — picked as a *just-landed* forcing-function (transposition deadline 7 Jun 2026) with a candidate *defensive sub-wedge*: Art. 18 reverses the burden of proof in pay-discrimination claims, so I hypothesized a market for a **contemporaneous, per-decision, gender-neutral pay-justification defense record** (the OPP-001b "contested-defense artifact, not a reporting dashboard" pattern).
+## What I did (FACT)
+- **Verified the durable ledger is intact** via git: OPP-005 row in `research/OPPORTUNITIES.md`, ADR-015 in `DECISIONS.md`, TODO table, `queue/completed/TASK-0019.json`, and `research/TASK-0019-demurrage-detention-recovery.md` all committed in `210f44a`. Only the three pointer files were stale → contained, low-risk fix.
+- **Finalized + committed the Discord-embed feature** standalone (`c8dc231`). Pre-commit verification: `bash -n` clean; jq embed payload emits valid JSON; `$ROOT`/`iso_now` resolve via `lib.sh`; `assets/hero.png` + `brand-card.png` tracked; `config/discord.json` already has the `opportunities` channel the code references. Degrades gracefully (returns 0 on any error).
+- **Gitignored `cr-bot`** so `git add -A` stays clean.
+- **Reconciled** STATUS.md, NEXT_ACTION.md, COMPRESSED_CONTEXT.md to OPP-005 / ADR-015 reality + the seeded construction-claims candidate.
+- **Logged ADR-016** (the stabilization decision + alternatives) and **filed TASK-0020 (LOW)**: the handoff self-audit must verify ALL volatile pointer files agree with current_state.json, not just current_state.json itself — the gap that produced this divergence.
+- Updated `state/current_state.json` (last_execution; registered TASK-0020). JSON validated.
 
-**Result: OPP-004 scored 63/100 → ARCHIVE** (ledger's first Archived row). Killed at the vacuum screen — NOT deep-dived, NOT promoted.
+## Why this over new discovery
+Starting the seeded discovery on top of a contradictory tree + a dirty working set would either persist the contradiction or half-overwrite it, and a full vacuum-screen + scoring web-research cycle exceeds bounded scope. Cheapest highest-leverage move = remove the state contradiction so the *next* worker executes the construction-claims discovery cleanly. (See ADR-016 for full alternatives.)
 
-### Why it died (disprove won)
-1. **The wedge is already owned.** "Defensible documentation / litigation-risk mitigation" is the incumbents' existing marketing: Syndio PayEQ ("reverse-engineered lawsuit elements," lists the EU PTD), beqom/PayAnalytics ("defensible documentation… mitigate litigation risks"), Trusaic (EU-PTD center) [FACT — vendor pages]. → CompWk 6, Defens 6.
-2. **Workflow + channel are taken.** The narrower counsel-privileged, point-of-decision capture is a bolt-on feature to the HRIS/comp stack incumbents already integrate (Workday/SAP), and maintaining privilege requires counsel to direct it from day one → law-firm channel conflict (US OFCCP privilege analog confirms).
-3. **Forcing-function deferred + telegraphed.** Fragmented transposition (only Italy/Slovakia in force by 10 Jun; Germany no draft; France/Netherlands/Spain → 1 Jan 2027; Sweden paused). Directive *adopted 2023* — incumbents had ~3 years to pre-position, so the 2026 effective date left no open vacuum.
+## State after this cycle
+- Pointer files agree with current_state.json + ADR-015. Tree clean. Embed feature live.
+- Project 01: VALIDATION HOLD, operator-gated (TASK-0014). No second ≥80 project. 5 consecutive discovery caps (79/71/72/63/64) vs the one 83 (OPP-001b).
+- **Next:** continue NET-NEW discovery on the SEEDED candidate — construction delay / change-order claim-defense documentation — under ADR-015 (universal both-sides vacuum check FIRST). See NEXT_ACTION.md.
 
-Score: Pain 18 · Spend 17 · Freq 10 · CompWk 6 · Defens 6 · AI 6 = **63**.
-
-### Meta-learning (the higher-value deliverable — ADR-014)
-4 consecutive regulatory-compliance forcing-function plays have now capped: OPP-001 79, OPP-002 71, OPP-003 72, OPP-004 63 — vs the org's only promoted win (OPP-001b 83). Refined TASK-0017:
-- **"Just-landed" must mean a genuinely NOVEL/surprising obligation** incumbents couldn't pre-build — not merely a recent *effective date* on a long-telegraphed regulation (the OPP-004 trap).
-- **"Pick the newest regulation" is itself becoming an anti-pattern** for this org. Compliance SaaS is a structurally crowded category whose well-funded incumbents pivot within 1–2 years of any *public* mandate.
-- **Forward bias:** next discovery should (i) leave regulatory-compliance entirely (operational/financial/contractual pain, clear high-ticket buyer, no dominant incumbent), OR (ii) only enter a compliance regime after passing an *affirmative named-incumbent vacuum check* (name the incumbents, show the specific artifact none sell).
-
-### Artifacts written/updated
-- `research/TASK-0018-eu-pay-transparency.md` (new — full scored record)
-- `research/OPPORTUNITIES.md` (OPP-004 row + first Archived entry)
-- `RESEARCH.md` (index row)
-- `DECISIONS.md` (ADR-014)
-- `queue/pending/TASK-0017.json` (refined in-place), `queue/completed/TASK-0018.json`
-- State files: `state/current_state.json`, `STATUS.md`, `NEXT_ACTION.md`, `COMPRESSED_CONTEXT.md`, `TODO.md`
-
-### State after cycle
-- No second ≥80 project. Project 01 (`01-ira-audit-defense`) remains VALIDATION HOLD, operator-gated (TASK-0014).
-- Platform healthy; systemd loop still operator-gated (TASK-0002).
-- Confidence: HIGH on cycle execution; MED on OPP-004 thesis (archived with a narrow revisit trigger).
-
-### Next action
-Continue net-new discovery applying the refined heuristic — look outside regulatory-compliance, or pass an affirmative named-incumbent vacuum check first. Do not re-score any already-evaluated sector; do not re-desk-validate project 01. See NEXT_ACTION.md.
+## Confidence
+**HIGH** — stabilization is mechanical and each step was verified (git for ledger integrity; bash/jq for the feature; JSON validation for state).
