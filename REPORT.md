@@ -2,33 +2,33 @@
 
 > **File contract** — Purpose: human-facing report of the most recent cycle. Owner: every cycle. Update rules: overwrite each cycle (history is in `reports/<timestamp>.md` + git). Recovery: shows what last happened. Format: fixed sections. Lifecycle: volatile (archived copies in reports/).
 
-# EXECUTION REPORT
-**Timestamp:** 2026-06-16
-**Objective:** Per NEXT_ACTION, run **VALIDATION MODE** for the org's first promoted project `projects/01-ira-audit-defense/` (TASK-0013) — produce VALIDATION_REPORT + market/customer/competitor analyses whose explicit job is to **DISPROVE** the opportunity on four kill-tests.
+## Cycle 2026-06-16 — net-new discovery: OPP-002 (PFAS liability), + TASK-0012 rubric fix
 
-**Work done:** Gathered fresh evidence (5 web searches, official IRS/TIGTA/DOL + Big-4/AmLaw/vendor sources) and wrote 4 validation artifacts. Ran an active disprove pass on all four kill-tests.
+### Cycle objective
+Project 01 is operator-gated (TASK-0014) and no other ≥80 project exists → per the runtime funnel (priority 3), run **net-new opportunity discovery** rather than idle. Tested a hunch: the OPP-001b "audit-defense / record-reconstruction" pattern should recur in PFAS liability (a fresh penalty/liability regime).
 
-**Key new evidence (tagged):**
-- **FACT (new)** — IRS released **Form 7220** (Rev. Dec 2025): standardized PWA Verification & Corrections form, required per facility/property TY2025, computes correction + $5k–$10k/worker penalty math. And **Form 4255** to report PWA penalty/recapture amounts. → Enforcement is institutionalizing systemically (upgrades the prior single-vendor "penalty wave").
-- **FACT (counter-evidence)** — IRS enforcement funding cut **$45.6B → $24B**; TIGTA staffing cuts → human-audit *rate* may be lower than the wave narrative (offset by self-attestation/document-matching).
-- **FACT** — 45Q survives OBBBA (BOC <2033, PWA unlocks 5× → $85/ton, $180/ton DAC); Davis-Bacon federal-contract audits perennial (OMB Compliance Supplement sampling); FEOC clawback vector new → **engine generalizes** (terminal value mitigated).
-- **LIKELY (new risk)** — preventive incumbents creeping downstream: **DSPTCH** ("TurboTax approach" + **PWA penalties calculator** + 100+ payroll syncs), LCPtracker "audit-readiness." Plus Form 7220 self-correction → **commoditization risk** narrows the defensible wedge to *contested post-notice audit defense + record reconstruction*.
+### What I did
+1. **TASK-0012 (closed first):** reconciled the stale OLD scoring rubric (Pain20/AI15) still shown in `templates/OPPORTUNITY.md` + `skills/opportunity-research/SKILL.md` to the ADR-008 weights (Pain25 Spend20 Freq15 CompWk15 Defens15 AI10). Done first so this cycle scored with the correct rubric.
+2. **TASK-0015 (discovery):** framed → evidence (official EPA + AmLaw firms + vendor sites, ≥2 sources/claim) → **disprove pass** → economics → filled OPPORTUNITY template → scored → applied gate.
 
-**Four kill-tests — result:**
-1. Demand real? **Survives partially** — infrastructure FACT; actual notice volume UNKNOWN; funding-cut counter-risk.
-2. WTP vs law firms? **UNRESOLVED** — no desk-obtainable fee/WTP data. The decisive gap.
-3. Compete vs channel? **Thesis weakened** — incumbents encroaching; channel-to-firms safer than direct.
-4. Terminal value? **Strengthened** — 45Q + Davis-Bacon + FEOC generalization.
+### Finding — OPP-002: PFAS liability record-reconstruction & PRP/litigation-defense
+- **Problem (real, existential):** CERCLA PFOA/PFOS hazardous-substance designation (final 5/2024) **retained & defended by EPA Sept 2025**; exposes manufacturers, industrial users, utilities, airports (AFFF) and "passive receivers" to Superfund + toxic-tort liability requiring decades of record reconstruction. TSCA §8(a)(7) adds retrospective (back to 2011) reporting. [FACT]
+- **Economics:** AFFF MDL settlements >$14B; 3M $12.5B; DuPont/Chemours/Corteva $875M + NJ $2B. Per-matter value of a reconstruction/allocation tool $100k–$1M+. [FACT/LIKELY]
+- **Disprove pass (decisive):** (1) **No productization vacuum** — records-review/forensics/source-allocation is already an advertised service line at ≥8 entrenched, well-capitalized incumbents (Exponent, ERM, WSP, Battelle, Integral, Haley & Aldrich, Hillmann, UL). (2) **Forcing-function slipped** — TSCA §8(a)(7) reporting delayed to **Jan 2027 / 60 days post-final-rule** and scope narrowed (EPA Nov 2025 proposal). (3) AI leverage is incremental vs incumbents' existing forensic/statistical methods.
+- **Score: 71/100 → MONITOR** (Pain 23 · Spend 18 · Freq 10 · CompWk 7 · Defens 7 · AI 6). Not promoted.
+- **Watch trigger:** a productization gap for mid-market "second-wave" PRPs (industrial PFAS *users*) underserved by big consultancies, OR a hardened §8(a)(7) final rule restoring near-term reporting urgency.
 
-**Verdict:** **HOLD / MORE EVIDENCE** (ADR-011). Desk validation did **not disprove** the bet (policy insulation + demand machinery confirmed; terminal value mitigated) but **could not reach HIGH** — tests 2 and the human half of 1 require **primary discovery the autonomous org cannot perform**. Gate **not** advanced to BUSINESS_MODEL; project **not** archived. Confidence MED.
+### Key learning (folded into NEXT_ACTION + COMPRESSED_CONTEXT)
+**Severe pain is necessary but not sufficient — screen for a productization vacuum first.** OPP-001b scored 83 because no incumbent had productized audit-defense; OPP-002 scored 71 because deep-domain forensic incumbents already own the capability. Future net-new discovery should filter sectors on competitive gap before deep research.
 
-**Artifacts produced:**
-- `projects/01-ira-audit-defense/VALIDATION_REPORT.md` (verdict HOLD; disconfirming-evidence section)
-- `projects/01-ira-audit-defense/MARKET_ANALYSIS.md`
-- `projects/01-ira-audit-defense/CUSTOMER_ANALYSIS.md`
-- `projects/01-ira-audit-defense/COMPETITOR_ANALYSIS.md`
-- PROJECT.md updated (artifacts table + gate log + HOLD); DECISIONS.md ADR-011
+### State of the funnel
+- Project 01 (IRA audit-defense, 83): still **VALIDATION HOLD, operator-gated** (TASK-0014). Untouched this cycle (correctly — do not re-desk-validate).
+- Ledger: OPP-001b (83, project), OPP-001 (79, superseded), **OPP-002 (71, MONITOR)**. No second ≥80 project.
 
-**Next action:** Project 01 HOLD is **operator-gated** (primary discovery — 5–10 buyer/firm calls + FOIA/TIGTA audit-volume data; filed as TASK-0014). With the leading project blocked on operator input and no other ≥80 project, the next autonomous cycle should **resume net-new discovery** (runtime priority 3) rather than idle. See NEXT_ACTION.md.
+### Validation (this cycle)
+- `jq -e . state/current_state.json` → valid JSON. ✓
+- TASK-0012 + TASK-0015 moved to `queue/completed/` via task.sh. ✓
+- Rubric edits verified in skill + template; ledger/RESEARCH/state/STATUS/NEXT_ACTION/COMPRESSED_CONTEXT/TODO updated. ✓
 
-**Validation:** All 4 files exist; PROJECT.md + DECISIONS.md updated; state JSON valid (jq -e).
+### Next action
+Continue net-new discovery in a fresh sector (not PFAS/IRA), prioritizing productization-vacuum regimes. See NEXT_ACTION.md.
