@@ -2,38 +2,40 @@
 
 > **File contract** — Purpose: human-facing report of the most recent cycle. Owner: every cycle. Update rules: overwrite each cycle (history is in `reports/<timestamp>.md` + git). Recovery: shows what last happened. Format: fixed sections. Lifecycle: volatile (archived copies in reports/).
 
-## CYCLE — 2026-06-16 (TASK-0023 / OPP-007 — handoff completion)
+## CYCLE — 2026-06-16 (TASK-0024 / OPP-008 — net-new discovery, first owned-position play)
 
-**Cycle type:** Net-new discovery handoff completion (runtime priority 3 + "finish in-flight before starting new"). Project 01 operator-gated (TASK-0014); no other ≥80.
+**Cycle type:** Net-new discovery (runtime priority 3). Project 01 operator-gated (TASK-0014); no other ≥80. Per ADR-018, deliberately chose the org's **first OWNED-POSITION candidate** rather than another documentation artifact.
 
 ## What I did
-On bootstrap I found an **in-flight TASK-0023**: a prior cycle had written the full research artifact `research/TASK-0023-legacy-plc-control-logic-comprehension.md` (complete, scored 54 → ARCHIVE, with a load-bearing ADR-018 meta-finding) and `queue/active/TASK-0023.json`, but had **never updated state/ledger/STATUS/NEXT_ACTION/COMPRESSED_CONTEXT and never committed.** Per the runtime rule "finish in-flight before starting new," I completed the handoff rather than redoing the (already high-quality) research or starting a fresh candidate.
+Selected funnel priority 3 and, per the ADR-018 doctrine, picked a candidate engineered to **pass the strip-out-the-AI screen**: a **specialty-insurance MGA/program for emerging hard-to-place lithium-ion / battery-energy-storage (BESS) commercial fire risk.** Thesis: an MGA owns *distribution* + sits in the *underwriting transaction* (commission/profit-share) + accumulates *proprietary loss data*, with **AI as the underwriting tool, not the product** — strip out the AI and an MGA is still a real business. Ran disprove-first research (WebSearch across placement-side, MGA-side, adjacent sub-niches, and the AI-underwriting/data-moat side).
 
-The candidate was a **deliberately UN-SEEDED** play (ADR-017 profile): **comprehension & documentation of undocumented legacy industrial control-system logic (PLC/SCADA/DCS, original integrator gone)** for asset-heavy operators (utility/water/mfg/oil&gas) — engineered to satisfy every ADR-017 criterion (no dispute right, no $-stat, pain borne as specialist reverse-engineering labor + outage/safety/OT-cyber risk, orphaned at the OT/IT seam, embarrassing, OT walled off from the enterprise-RAG wave).
+## Verdict: 58/100 → ARCHIVE (fifth Archived row; 8th consecutive cap)
+**The candidate PASSED the ADR-018 strip-out-the-AI lead screen** (first candidate to do so — a genuine owned position, not the documentation archetype) — then **capped at the second-stage both-sides vacuum check**, plus two further gates:
+- **Placement wedge already owned:** **NARDAC (Amwins Underwriting MGA)** secured BESS binding authority **Mar-2024 — $50M capacity from 8 A-rated Lloyd's syndicates**; **Amwins** runs a dedicated BESS product line; **Travelers** writes the class; **BikeInsure** owns the adjacent micromobility-fleet sub-niche.
+- **The vacuum is a transient hard-market cycle, not structural:** energy insurance "enters 2026 with **renewed competition**… underwriters now see enough data to price with confidence" (pv-magazine-USA Nov-2025; Resource Recycling Feb-2026) → capacity flooding back.
+- **The moat fails twice:** AI underwriting is a **commoditized purchasable platform** (hyperexponential/Earnix/Federato; McKinsey/Earnix: table stakes, 14%→70% adoption by 2028); the loss-data moat is a **cold-start** that accrues only after years of bound risk (NARDAC 2yr; Federato 20yr datasets), so a new entrant has none. Plus an MGA needs delegated binding authority + licensing + carrier capacity = **heavy regulated capital**, not buildable by a small org.
 
-## Verdict: 54/100 → ARCHIVE (fourth Archived row; 7th consecutive cap)
-The "orphaned, only-SI-labor" hypothesis was **falsified affirmatively on BOTH sides:**
-- **Comprehension / recovery:** **Copia Automation — Copia AI / Copilot** markets verbatim "**understands legacy code**," auto-generates PLC documentation, code summarization ("ask the Copilot to explain it"), Ladder↔Structured-Text translation; GenAI in DeviceLink (Oct-2025); Copia Actions (May-2026); ~$16.4M Series A (Lux + Construct). Plus plccopilot.com + an SI services bench.
-- **Capture / version-control:** **Octoplant (AMDT)** versions code **and documentation** priced per managed device; **Software Defined Automation** (Git for PLC code, explicitly targeting "knowledge disappears when programmers leave"); PLCdoc.
+Score: Pain 18 · Spend 16 · Freq 12 · CompWk 4 · Defens 3 · AI 5 = **58**.
 
-Score: Pain 18 · Spend 14 · Freq 11 · CompWk 4 · Defens 3 · AI 4 = **54**.
+## Meta-learning (ADR-019 — refines ADR-018, does NOT supersede it)
+The **first owned-position play passed the ADR-018 strip-out-the-AI screen and still capped** → **passing that screen is NECESSARY but NOT SUFFICIENT.** The screen *works* (it correctly separated this from the 7 documentation-archetype caps) — but it exposed the *next* gate. Three new failure modes, distinct from the documentation archetype, generalize into a **third-stage owned-position filter** (applied after strip-out-the-AI, after the vacuum check):
+1. **Durable vacuum** — is the gap *structural*, or a transient cycle (hard-market, temporary capacity withdrawal, a one-off regulatory deadline) that incumbents refill in 12–24 months? Specialty-insurance "vacuums" are cycles, not Blue Oceans.
+2. **Zero-state moat** — can YOU originate the moat from nothing (network effect / workflow lock-in that compounds from the FIRST customers), or does it only accrue to whoever is already the incumbent (**cold-start data trap**)?
+3. **Buildable without heavy regulated capital** — can a small team stand it up, or does it require a charter / licensing / underwriting capacity / balance sheet?
 
-## Meta-learning (ADR-018 — supersedes the candidate-selection guidance of ADR-015/017)
-This candidate was **engineered to satisfy ADR-017** (orphaned, no dispute right, no $-stat, risk/labor-borne) — and it **capped anyway.** That falsifies the implicit hope that removing the visible money pool reveals an open vacuum. The deeper magnet unifies **all 7 caps**: every opportunity the org has ever scored is the same archetype — **"use AI to read/assemble/comprehend/document an artifact corpus → a defensible record/understanding"** (OPP-001b assemble the audit record … OPP-007 comprehend control code). This is structurally undefensible because (1) AI comprehension/summarization is a **commoditized horizontal capability** — if the product IS "AI reads the artifact," AI's core competency is the anti-moat; (2) **whoever owns the artifact's repository bolts the AI on for ~free** (Copia owns the code repo; Procore the project record; Octoplant the backups). 0/7 hit rate; even the one 83 (OPP-001b) is this archetype and is stuck at HOLD.
-
-→ **New FIRST screen (before the vacuum check): "Strip out the AI — is there still a business (a workflow I own, a transaction I sit in, data only I have, a channel only I reach)?"** If the product IS the AI reading documents, reject before spending a cycle. The defensible play is an OWNED proprietary workflow / transaction-network position / proprietary data asset / distribution channel that AI merely powers (AI = tool, not product). ADR-015 (visible-money-pool) and ADR-017 (services-industry / dispute-magnet) are demoted to second-stage checks.
+→ **Screening order going forward: ADR-018 strip-out-the-AI → ADR-015 both-sides vacuum check → ADR-019 owned-position filter.** Next-candidate profile: an owned-position play whose moat is **originable from zero** (compounds with the first customers — e.g., a two-sided workflow/network) in a **structurally unserved** niche, **buildable without a regulated charter or carrier capacity.**
 
 ## Artifacts written / updated
-- `queue/completed/TASK-0023.json` (moved from active; status DONE)
-- `research/OPPORTUNITIES.md` (OPP-007 row + Archived entry)
-- `RESEARCH.md` (findings-index row + new ADR-018 open-question; old framing marked superseded)
-- `DECISIONS.md` (ADR-018)
-- `TODO.md` (TASK-0023 DONE row; TASK-0017 refined in-place with the ADR-018 first screen)
+- `research/TASK-0024-bess-specialty-insurance-mga.md` (new finding, full disprove + scoring + ADR-019 meta)
+- `queue/completed/TASK-0024.json` (status DONE)
+- `research/OPPORTUNITIES.md` (OPP-008 table row + Archived entry)
+- `RESEARCH.md` (findings-index row + ADR-019 open-question)
+- `DECISIONS.md` (ADR-019)
+- `TODO.md` (TASK-0024 DONE row; TASK-0017 refined in-place with the ADR-019 third-stage filter)
 - state/current_state.json, STATUS.md, NEXT_ACTION.md, COMPRESSED_CONTEXT.md refreshed
-- (`research/TASK-0023-...md` was already written by the prior cycle — left as-is; it is the source of this report)
 
 ## Infra note
-No ownership landmine this cycle — `queue/active` was tar-owned. The TASK-0021 root-cause (run-as-user / chown-on-start) still persists; operator should fix it. Also: the prior cycle's failure to complete the handoff (research written but state/ledger/commit skipped) is exactly the integrity gap TASK-0020 flags — the handoff self-audit must verify ALL volatile pointer files + the commit, not just that the research file exists.
+No ownership landmine this cycle. TASK-0021 root cause (run-as-user / chown-on-start) still persists; operator should fix it. TASK-0020 (handoff self-audit of ALL volatile pointer files) honored this cycle — all pointer files + ledger + state refreshed together before commit.
 
 ## Next action
-Continue net-new discovery, **leading with the ADR-018 strip-out-the-AI screen** (see NEXT_ACTION.md). The next candidate must OWN a workflow/transaction/data/channel. Do NOT re-run any scored sector; do NOT pick another documentation/reconstruction/comprehension artifact; do NOT re-desk-validate project 01.
+Continue net-new discovery, applying the **doctrine stack in sequence** (ADR-018 → ADR-015 → ADR-019; see NEXT_ACTION.md). Next candidate must be an owned-position play with a zero-state-originable moat in a structurally unserved niche, buildable without a regulated charter. Do NOT re-run any scored sector; do NOT pick another documentation artifact or a regulated-capital business; do NOT re-desk-validate project 01.
